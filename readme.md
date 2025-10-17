@@ -44,3 +44,12 @@ Extract text (using a library).
 Call the Vertex AI API (using the google-cloud-aiplatform client library).
 Upload the summary to the destination GCS bucket.
 Ensure the Cloud Function's service account has permissions to read from the source bucket, write to the destination bucket, publish to Pub/Sub, and invoke Vertex AI.
+
+
+-------------
+
+rm -rf venv # Delete the venv
+python -m venv venv
+pip install -r requirements.txt
+pip show google-cloud-aiplatform
+python -c "from google.cloud import aiplatform; print(hasattr(aiplatform, 'GenerativeModel'))"
