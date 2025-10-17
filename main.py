@@ -139,16 +139,21 @@ def process_pdf(cloud_event):
         # 3. Call Gemini API for summarization
         try:
             model = genai.GenerativeModel('gemini-2.5-pro')  # Using available model
-            prompt = (
-                "Summarize the following document content by extracting and organizing the details into CSV sections as follows:\n"
-                "1. General Information: Reference (e.g., property address or document type), Immediate Due Amount, Total Amount, Due Date\n"
-                "2. Ongoing/Recurring Costs: Description, Amount, Frequency\n"
-                "3. One-Time Costs: Description, Amount\n"
-                "Please output the summary as CSV data, with each section clearly labeled and with appropriate headers. "
-                "If a field is not available, leave it blank. Only output the CSV data, nothing else.\n\n"
-                f"{text_content[:8000]}\n"  # Limit text content to avoid token limits
-                "CSV Summary:"
-            )
+            
+            # Read prompt template from file
+            prompt_template_path = os.path.join(os.path.dirname(__file__), 'prompt_template.txt')
+            try:
+                with open(prompt_template_path, 'r', encoding='utf-8') as f:
+                    prompt_template = f.read()
+            except FileNotFoundError:
+                print(f"Prompt template file not found: {prompt_template_path}")
+                return
+            except Exception as e:
+                print(f"Error reading prompt template: {e}")
+                return
+            
+            # Format the prompt with the actual text content
+            prompt = prompt_template.format(text_content=text_content[:8000])  # Limit text content to avoid token limits
 
             print(f"Calling Gemini API for summarization of {file_name}...")
             summary = generate_full_summary(model, prompt, max_output_tokens=4096, max_continuations=5)

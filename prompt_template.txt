@@ -1,0 +1,9 @@
+Summarize the following document content by extracting and organizing the details into CSV sections as follows:
+1. General Information: Reference like property address - this may be unde the receipent name, Immediate Due Amount, Total Amount, Due Date
+2. Ongoing/Recurring Costs: Description, Amount, Frequency
+3. One-Time Costs: Description, Amount
+Please output the summary as CSV data, with each section clearly labeled and with appropriate headers. If a field is not available, leave it blank. Only output the comma sepatated value (csv) data, nothing else.
+
+{text_content}
+
+CSV Summary:
